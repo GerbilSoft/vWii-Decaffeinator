@@ -76,7 +76,7 @@ BOOL regenerateSettingFile(int fsaFd, MCPSysProdSettings prod, Region region)
     fwrite(settings, 1, 256, f);
     fclose(f);
 
-    int ret = IOSUHAX_FSA_ChangeMode(fsaFd, "/vol/storage_slccmpt01/title/00000001/00000002/data/setting.txt", 0x666);
+    int ret = IOSUHAX_FSA_ChangeMode(fsaFd, "/vol/storage_slccmpt01/title/00000001/00000002/data/setting.txt", 0x444);
     if (ret < 0)
     {
         WHBLogPrintf("Warning: Cannot set setting.txt mode");
