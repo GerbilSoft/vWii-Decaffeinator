@@ -40,6 +40,11 @@ BOOL regenerateSettingFile(int fsaFd, MCPSysProdSettings prod, Region region)
     // change the code to match the vWiis pattern
     prod.code_id[0] = prod.code_id[0] == 'G' ? 'I' : 'O';
 
+    // CAT-DEV units sometimes have "NTS" instead of "NTSC".
+    // This seemingly works for Wii U mode, but vWii hangs.
+    // Normalize it by only checking the first letter.
+    const char *const ntsc_pal = (prod.ntsc_pal[0] == 'P') ? "PAL" : "NTSC";
+
     char* settings = calloc(1, 256);
     snprintf(settings, 256, 
         "AREA=%s\n"
@@ -54,7 +59,7 @@ BOOL regenerateSettingFile(int fsaFd, MCPSysProdSettings prod, Region region)
         settingRegionStrings[region],
         prod.code_id,
         prod.serial_id,
-        prod.ntsc_pal,
+        ntsc_pal,
         gameRegionStrings[region]);
 
     // encrypt settings
