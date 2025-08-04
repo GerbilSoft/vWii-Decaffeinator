@@ -47,14 +47,14 @@ BOOL regenerateSettingFile(int fsaFd, MCPSysProdSettings prod, Region region)
 
     char* settings = calloc(1, 256);
     snprintf(settings, 256, 
-        "AREA=%s\n"
-        "MODEL=RVL-001(%s)\n"
-        "DVD=0\n"
-        "MPCH=0x7FFE\n"
-        "CODE=%s\n"
-        "SERNO=%s\n"
-        "VIDEO=%s\n"
-        "GAME=%s\n",
+        "AREA=%s\r\n"
+        "MODEL=RVL-001(%s)\r\n"
+        "DVD=0\r\n"
+        "MPCH=0x7FFE\r\n"
+        "CODE=%s\r\n"
+        "SERNO=%s\r\n"
+        "VIDEO=%s\r\n"
+        "GAME=%s\r\n",
         settingRegionStrings[region],
         settingRegionStrings[region],
         prod.code_id,
